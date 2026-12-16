@@ -10,25 +10,28 @@ function App() {
   return (
     <div className="min-h-screen bg-white text-zinc-900 dark:bg-zinc-950 dark:border-white dark:text-zinc-100">
       
-      
         <div className="max-w-full">
           <Header />
         </div>
-          
-      <div className=" max-w-full">
-        <div className="flex justify-center pt-10">
-          <OrientationChoice orientation={orientation} onChange={setOrientation} />
+        
+      <main>
+  
+        <div className="max-w-full">
+          <div className="flex justify-center pt-10">
+            <OrientationChoice orientation={orientation} onChange={setOrientation} />
+          </div>
+
+          <div className="flex justify-center  pt-10">
+            <div className="flex w-full max-w-lg justify-center px-4 mx-4 py-6 border-2 rounded-2xl">
+              <ImportImg orientation={orientation} />
+            </div>
+          </div>
+
         </div>
 
-        <div className="flex justify-center  pt-10">
-          <div className="flex w-full max-w-lg justify-center px-4 mx-4 py-6 border-2 rounded-2xl">
-            <ImportImg orientation={orientation} />
-          </div>
-        </div>
-      
+      </main>
       </div>
-    </div>
-    
+      
   )
 }
 
