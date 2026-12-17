@@ -11,11 +11,6 @@
   outline-offset: 4px;
 }
 
-input[name="image-orientation"]:focus-visible {
-  outline: none;
-  outline-offset: 0;
-}
-
 button {
   cursor: pointer;
 }

@@ -20,28 +20,27 @@ useEffect(() => {
   localStorage.setItem("theme", isDark ? "dark" : "light");
 }, [isDark]);
   return (
-    <div className="flex items-center justify-around py-4 border-b-2">
+    <header className="flex shrink-0 justify-center border-b-2 border-zinc-500 dark:border-zinc-500">
       
-      <Logo />
+      <div className="flex mx-4 w-full items-center justify-between px-4 py-3">
+        <Logo />
 
       <div className="flex items-end gap-2">
-        <div>
           <button 
             type="button" 
             aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
             onClick={() => setIsDark((current) => !current)}
-            className="flex rounded-[20%] border-2 border-black p-1 dark:border-white"
+            className="flex size-11 shrink-0 items-center justify-center rounded-[20%] border-2 border-zinc-600  dark:border-zinc-400"
           >
             {isDark ? (
-              <LightToggleIcon className="h-12 w-12" />
+              <LightToggleIcon className="size-8" />
                 ) : (
-              <DarkToggleIcon className="h-12 w-12" />
+              <DarkToggleIcon className="size-8" />
             )}
           </button>
         </div>
-        
       </div>
-    </div>
+    </header>
       
   )
 }
