@@ -4,6 +4,37 @@
 
 @theme {
   --font-logo: "Fraunces", serif;
+  --color-page: #f6f7f9;
+  --color-sidebar: #ffffff;
+  --color-panel: #edeff3;
+  --color-raised: #ffffff;
+  --color-ink: #1a1d23;
+  --color-muted: #4a5160;
+  --color-line: #868e9c;
+  --color-accent: #1f5fbf;
+  --color-on-accent: #ffffff;
+  --color-stage: #3a3d42;
+  --color-danger: #b3261e;
+}
+
+.dark {
+  --color-page: #121418;
+  --color-sidebar: #1a1d23;
+  --color-panel: #23272e;
+  --color-raised: #2c313a;
+  --color-ink: #e8eaee;
+  --color-muted: #a9b0bc;
+  --color-line: #6a7280;
+  --color-accent: #6fa8ff;
+  --color-on-accent: #0b1220;
+  --color-stage: #2a2d32;
+  --color-danger: #ff8a80;
+}
+
+.is-dragging {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 4px;
+  background: var(--color-panel);
 }
 
 :where(a, button, select, input, textarea, summary, [tabindex]):focus-visible {
@@ -13,4 +44,5 @@
 
 button {
   cursor: pointer;
+
 }

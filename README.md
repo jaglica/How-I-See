@@ -1,32 +1,38 @@
-# React + TypeScript + Vite
+# How I See
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+How I See opens a photo in the browser and adjusts it to simulate different kinds of vision. The photo stays on your device.
 
-Currently, two official plugins are available:
+## Run it
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Credits
+
+### Sample photos
+
+- Park — [Ignacio Brosa](https://unsplash.com/@ignaciobrosa), [photo page](https://unsplash.com/photos/people-relaxing-and-biking-in-sunny-park-vJDbPuxUS_s), [Unsplash License](https://unsplash.com/license)
+
+- Street light — [Hiep Duong](https://unsplash.com/@hiepdaiduong93), [photo page](https://unsplash.com/photos/red-and-white-street-light-during-night-time-XKK1ZGOFeTo), [Unsplash License](https://unsplash.com/license)
+
+- Snack shack — [Zoshua Colah](https://unsplash.com/@zoshuacolah), [photo page](https://unsplash.com/photos/a-menu-for-the-snack-shack-is-displayed-on-the-beach-nGxBTbJtZYI), [Unsplash License](https://unsplash.com/license)
+
+- Desert highway — [Roberto Shumski](https://unsplash.com/@robshumski), [photo page](https://unsplash.com/photos/desert-highway-leading-to-monument-valley-at-sunset-fQqvheRnzpo), [Unsplash License](https://unsplash.com/license)
+
+
+### Icons
+
+- Eye - Taras Shypka, [SVG Repo](https://www.svgrepo.com/svg/450438/eye/), public domain
+
+- Sun - wangwenwang3, [SVG Repo]
+(https://www.svgrepo.com/svg/543598/sun/), MIT
+
+- Moon - wangwenwang3, [SVG Repo](https://www.svgrepo.com/svg/543487/moon/), MIT
+
+
+### Font
+
+
+- [Fraunces](https://fonts.google.com/specimen/Fraunces) — SIL Open Font License

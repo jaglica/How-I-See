@@ -1,166 +1,100 @@
-import { useState } from "react";
-import type { ChangeEvent } from "react";
+import { useState, useEffect } from "react";
 import Header from "./layout/Header";
+import About from "./sections/About";
 import ImageEditor from "./editor/imageEditor";
-import ImportImg from "./sections/ImportImg";
+import { EmptyState } from "./sections/EmptyState";
+import SidebarMenu from "./sections/SidebarMenu";
 
 const imageStorageKey = "chosen-image";
+const getPage = (): "simulator" | "about" => 
+  window.location.hash === "#about" ? "about" : "simulator";
 
 function App() {
-  const [imageUrl, setImageUrl] = useState<string | null>(() => {
-    return sessionStorage.getItem(imageStorageKey);
-  });
- 
+  const [ page, setPage ] = useState(getPage);
+  useEffect(() => {
+    const onHashChange = () =>
+      setPage(getPage());
+    window.addEventListener("hashchange", onHashChange);
+    return () =>
+      window.removeEventListener("hashchange", onHashChange); 
+  }, []);
 
-  
+  // The initializer only reads storage now
+  const [imageUrl, setImageUrl] = useState<string | null>(() =>
+    sessionStorage.getItem(imageStorageKey)
+  );
+  const [error, setError] = useState<string | null>(null);
+  const [status, setStatus] = useState("");
 
-  function onFileChange(event: ChangeEvent<HTMLInputElement>) {
-    const file = event.target.files?.[0];
-      if (!file) return;
-
+  const loadFile = (file?: File) => {
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      setError("Please choose an image file (JPG, PNG, WebP).");
+      return;
+    }
     const reader = new FileReader();
     reader.onload = () => {
       if (typeof reader.result !== "string") return;
-      const result = reader.result;
-
-      try {
-        sessionStorage.setItem(imageStorageKey, result);
-      } catch {
-        sessionStorage.removeItem(imageStorageKey);
-      }
-
-      setImageUrl(result);
+      const url = reader.result;
+      const test = new Image();
+      test.onload = () => {
+        try {
+          sessionStorage.setItem(imageStorageKey, url);
+        } catch { // too big for storage, still shows it but doesn't keep it
+           sessionStorage.removeItem(imageStorageKey);
+        }
+        setImageUrl(url);
+        setError(null);
+        setStatus("Image loaded, controls are ready")
+      };
+      test.onerror = () => 
+        setError("Your browser can't open this image. Try a JPG, PNG or WebP.");
+      test.src = url;
     };
-    reader.readAsDataURL(file);
+      reader.onerror = () => 
+    setError("That file couldn't be opened.");
+      reader.readAsDataURL(file);
   }
+    const removeImg = () => {
+      sessionStorage.removeItem(imageStorageKey);
+        setImageUrl(null);
+        setError(null);
+        setStatus("Image removed");
+  };
 
   return (
-    <div className="flex min-h-dvh flex-col bg-white text-zinc-900 md:h-dvh dark:bg-zinc-950 dark:text-zinc-100">
-      <Header />
+    <div className="flex min-h-dvh flex-col bg-page text-ink md:h-dvh">
+      <Header page={page}/>
 
+
+    {page === "about" ? (
+      <About /> 
+    ) :
+    (
       <main className="flex w-full flex-col md:min-h-0 md:flex-1 md:flex-row">
-        <section className="flex min-w-0 items-center justify-center p-4 md:min-h-0 md:flex-1 md:overflow-hidden">
+        <section
+          className={`flex min-w-0 items-center justify-center p-4 md:min-h-0 md:flex-1 md:overflow-hidden ${
+            imageUrl ? "bg-stage" : "bg-page"
+          }`}
+        >
           {imageUrl ? (
             <ImageEditor imageUrl={imageUrl} />
           ) : (
-            <div className="flex w-full max-w-lg flex-col items-center gap-6">
-              <h1 className="text-center text-xl font-medium">
-                Let the world see through your eyes
-              </h1>
-              <ImportImg
-                imageUrl={imageUrl}
-                inputId="chooseFileBtn"
-                variant="drop"
-                onFileChange={onFileChange}
-              />
-            </div>
+            <EmptyState onFile={loadFile} onSample={() => {}} error={error} />
           )}
         </section>
-
         
-          <aside className="flex w-full flex-col border md:w-85 md:shrink-0 md:overflow-y-auto">            
-            <div
-              className="flex flex-col gap-6 p-4 "
-             
-            >
-              <ImportImg
-                imageUrl={imageUrl}
-                inputId="replaceFileBtn"
-                variant="compact"
-                onFileChange={onFileChange}
-              />
-              
-              <button 
-              className="border items-center"
-            >
-              Submit
-            </button><button 
-              className="border items-center"
-            >
-              Submit
-            </button><button 
-              className="border items-center"
-            >
-              Submit
-            </button><button 
-              className="border items-center"
-            >
-              Submit
-            </button><button 
-              className="border items-center"
-            >
-              Submit
-            </button><button 
-              className="border items-center"
-            >
-              Submit
-            </button><button 
-              className="border items-center"
-            >
-              Submit
-            </button><button 
-              className="border items-center"
-            >
-              Submit
-            </button><button 
-              className="border items-center"
-            >
-              Submit
-            </button><button 
-              className="border items-center"
-            >
-              Submit
-            </button><button 
-              className="border items-center"
-            >
-              Submit
-            </button><button 
-              className="border items-center"
-            >
-              Submit
-            </button><button 
-              className="border items-center"
-            >
-              Submit
-            </button><button 
-              className="border items-center"
-            >
-              Submit
-            </button><button 
-              className="border items-center"
-            >
-              Submit
-            </button><button 
-              className="border items-center"
-            >
-              Submit
-            </button><button 
-              className="border items-center"
-            >
-              Submit
-            </button><button 
-              className="border items-center"
-            >
-              Submit
-            </button><button 
-              className="border items-center"
-            >
-              Submit
-            </button><button 
-              className="border items-center"
-            >
-              Submit
-            </button><button 
-              className="border items-center"
-            >
-              Submit
-            </button>
-            </div>
-
-            
-          </aside>
-        
+        <SidebarMenu 
+                imageUrl={imageUrl} 
+                onFile={loadFile} 
+                onRemove={removeImg}
+                error={error}
+                
+        />
+        <div aria-live="polite" className="sr-only">{status}</div>
       </main>
+    )}
+      
     </div>
   );
 }
