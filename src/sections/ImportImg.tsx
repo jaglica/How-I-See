@@ -9,11 +9,11 @@ type ImportImgProps = {
 };
 
 function ImportImg({ imageUrl = null, inputId, variant, onFile }: ImportImgProps) {
-  const label = imageUrl ? "Import or drag a different image" : "Import or drag an image here";
+  const label = imageUrl ? "Import or drag a different image here" : "Import or drag an image here";
   const [dragging, setDragging] = useState(false);
   const className =
     variant === "compact"
-      ? "inline-flex cursor-pointer items-center justify-center rounded-md border border-line bg-panel px-3 py-2 text-ink"
+      ? "inline-flex cursor-pointer items-center justify-center rounded-md border border-line bg-panel px-3 py-2 text-ink focus-within:outline-2 focus-within:outline-offset-2"
       : "flex min-h-40 w-full cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed border-line bg-sidebar p-4 text-center text-muted focus-within:outline-2 focus-within:outline-offset-2";
 
       const onDragLeave = (e: DragEvent<HTMLElement>) => {
@@ -40,7 +40,7 @@ const onDrop = (e: DragEvent<HTMLElement>) => {
   >
       <span>{label}</span>
       {variant === "drop" && (
-      <span className="mt-1 text-sm">(JPG, PNG, WebP and most other formats).</span>
+      <span className="mt-1 text-sm">JPG, PNG, WebP, GIF, AVIF or BMP</span>
       )}
       <input
         id={inputId}

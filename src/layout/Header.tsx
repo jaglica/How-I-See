@@ -21,33 +21,36 @@ useEffect(() => {
 }, [isDark]);
   return (
     <header className="flex shrink-0 justify-center border-b border-line bg-sidebar">
-      
+
       <div className="flex w-full flex-wrap items-center justify-between gap-x-4 px-4 py-2 sm:flex-nowrap sm:px-8 sm:py-3">
         <Logo />
 
         <nav  aria-label="Main"
-            className="order-last flex w-full gap-2 sm:order-none sm:ml-auto sm:w-auto"
+            className="order-last flex w-full gap-2 sm:order-0 sm:ml-auto sm:w-auto"
           >
           <a 
-            href="#simulator"
+            href="/"
             aria-current={page === "simulator" ? "page" : undefined}
-            className="inline-flex min-h-11 flex-1 items-center justify-center rounded-md px-3 hover:bg-panel
+            className="inline-flex min-h-11 flex-1 border-b-2 border-transparent pb-1 items-center justify-center rounded-md px-3 hover:bg-panel
                       aria-[current=page]:font-medium
-                      aria-[current=page]:underline
+                    aria-[current=page]:border-accent
+                    aria-[current=page]:bg-panel
+                    
                       sm:flex-none"
           >
             Simulator
           </a>
 
           <a   
-            href="#about"
+            href="/about"
             aria-current={page === "about" ? "page" : undefined}
-            className="inline-flex min-h-11 flex-1 items-center justify-center rounded-md px-3 hover:bg-panel 
+            className="inline-flex min-h-11 flex-1 border-b-2 border-transparent pb-1 items-center justify-center rounded-md px-3 hover:bg-panel 
                       aria-[current=page]:font-medium
-                      aria-[current=page]:underline
+                      aria-[current=page]:border-accent
+                      aria-[current=page]:bg-panel
                       sm:flex-none"
           >
-            About
+            About How I See
           </a>
         </nav>
 
