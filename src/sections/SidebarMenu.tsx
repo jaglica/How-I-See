@@ -12,7 +12,7 @@ type SidebarProps = {
   onPickSample: (sample: Sample) => void;
 };
 
-function SidebarMenu({imageUrl, onFile, onRemove, onPickSample, error }: SidebarProps) {
+function SidebarMenu({imageUrl, onFile, onRemove, notSaved, onPickSample, error }: SidebarProps) {
     return (
 
         <aside 
@@ -43,7 +43,7 @@ function SidebarMenu({imageUrl, onFile, onRemove, onPickSample, error }: Sidebar
             </button>
             )}
 
-            {imageUrl && (
+            {imageUrl && notSaved && (
               <p className="border-l-4 border-accent bg-panel px-3 py-2 text-sm text-ink">
                 The image is <strong>too large</strong> to keep after reload.
               </p>
