@@ -1,6 +1,7 @@
-import ImagePicker from "./ImagePicker";
 import type { Sample } from "../data/sampleImgs";
 import type { ReactNode } from "react";
+import ImagePicker from "./ImagePicker";
+import PrescriptionControls from "./PrescriptionControls";
 
 
 type SidebarProps = {
@@ -9,11 +10,13 @@ type SidebarProps = {
   onRemove: () => void;
   notSaved: boolean;
   error: ReactNode;
+  diopters: number;
   onPickSample: (sample: Sample) => void;
+  onDioptersChange: (value: number) => void;
 };
 
-function SidebarMenu({imageUrl, onFile, onRemove, notSaved, onPickSample, error }: SidebarProps) {
-    return (
+function SidebarMenu({imageUrl, diopters, onDioptersChange, onFile, onRemove, notSaved, onPickSample, error }: SidebarProps) {  
+  return (
 
         <aside 
           id={imageUrl ? "main-content" : undefined}
@@ -41,6 +44,7 @@ function SidebarMenu({imageUrl, onFile, onRemove, notSaved, onPickSample, error 
             >
               Remove image
             </button>
+            
             )}
 
             {imageUrl && notSaved && (
@@ -48,10 +52,17 @@ function SidebarMenu({imageUrl, onFile, onRemove, notSaved, onPickSample, error 
                 The image is <strong>too large</strong> to keep after reload.
               </p>
             )}
-            
-          </div>
 
-            
+          {imageUrl && (
+              <PrescriptionControls 
+                diopters={diopters}
+                onDioptersChange={onDioptersChange}
+              />
+
+          )}
+          
+              
+            </div>
           </aside>
           
     )

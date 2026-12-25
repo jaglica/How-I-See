@@ -14,6 +14,7 @@ const getPage = (): "simulator" | "about" =>
 
 function App() {
   const [ notSaved, setNotSaved ] = useState(false);
+  const [ prescription, setPrescription ] = useState({diopters: 0, });
   const [ page, setPage ] = useState(getPage);
   useEffect(() => {
     // Handles clicks on in-app links without reloading the page
@@ -104,7 +105,7 @@ function App() {
       test.src = url;
     };
       reader.onerror = () => 
-    setError("That file couldn't be read. Please try again or choose another file.");
+      setError("That file couldn't be read. Please try again or choose another file.");
       reader.readAsDataURL(file);
   }
 
@@ -166,6 +167,8 @@ function App() {
                 onRemove={removeImg}
                 notSaved={notSaved}
                 error={error}
+                diopters={prescription.diopters}
+                onDioptersChange={(v) => setPrescription({...prescription, diopters: v})}
                 
         />
         <div aria-live="polite" className="sr-only">{status}</div>
