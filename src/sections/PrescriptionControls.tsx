@@ -1,42 +1,103 @@
-import Slider from "../components/Slider"
+import Slider from "../components/Slider";
+import EyeSwitch from "./EyeSwitch";
+import type { Eye, EyeChoice, Prescription } from "../App";
 
 type PrescriptionControlsProps = {
-    diopters: number
-    onDioptersChange: (value: number) => void;
-}
+  prescription: Prescription;
+  onChange: (value: Prescription) => void;
+  eye: EyeChoice;
+  onEyeChange: (eye: EyeChoice) => void;
+};
 
-function PrescriptionControls({diopters, onDioptersChange}: PrescriptionControlsProps) {
-    return (
-        
-            <fieldset 
-                className="rounded-md border border-line bg-panel px-3 py-2 text-ink"
-            >
-                <legend    
-                    className="px-1 font-medium"
-                > 
-                    Prescription controls  
-                </legend>          
-            
-                        <div className="m-4 flex justify-center rounded-md border border-line px-3 py-2">
-                            <span>20/20</span>
-                        </div>
+const sameEyes = (a: Eye, b: Eye) =>
+  a.diopters === b.diopters && a.cylinder === b.cylinder && a.axis === b.axis;
 
-                        <Slider 
-                            label="Diopters"
-                            id="diopters-range"
-                            min= {-20}
-                            max= {+20}
-                            step={0.25}
-                            value={diopters}
-                            onChange={onDioptersChange} 
-                        /> 
-                    
-                
-            </fieldset>
-                
-        
-    )
+function PrescriptionControls({ prescription, onChange, eye, onEyeChange }: PrescriptionControlsProps) {
+  const shown: Eye = eye === "left" ? prescription.left : prescription.right;
+  const canEdit = eye !== "both" || sameEyes(prescription.right, prescription.left);
 
+  // Changes one value for the selected eye, or for both eyes when "Both" is selected
+  const setEyeValue = (field: keyof Eye) => (v: number) => {
+    const updated = { ...shown, [field]: v };
+    onChange({
+      ...prescription,
+      right: eye === "left" ? prescription.right : updated,
+      left: eye === "right" ? prescription.left : updated,
+    });
+  };
+
+  return (
+    <div
+      role="group"
+      aria-labelledby="prescription-title"
+      className="flex flex-col gap-3 rounded-md border border-line bg-panel px-4 pt-3 text-ink"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 id="prescription-title" className="font-medium">
+          Prescription controls
+        </h2>
+        <EyeSwitch eye={eye} onChange={onEyeChange} />
+      </div>
+
+      {canEdit ? (
+        <div className="flex flex-col gap-3 divide-y divide-line/40">
+          <Slider
+            label="Diopters"
+            id="diopters-range"
+            min={-20}
+            max={20}
+            step={0.25}
+            unit=" D"
+            unitName="diopters"
+            value={shown.diopters}
+            onChange={setEyeValue("diopters")}
+          />
+          <Slider
+            label="Cylinder"
+            id="cylinder-range"
+            min={-6}
+            max={6}
+            step={0.25}
+            unit=" D"
+            unitName="diopters"
+            value={shown.cylinder}
+            onChange={setEyeValue("cylinder")}
+          />
+          <Slider
+            label="Axis"
+            id="axis-range"
+            min={0}
+            max={180}
+            step={1}
+            format={(v) => String(v)}
+            unit="°"
+            unitName="degrees"
+            value={shown.axis}
+            onChange={setEyeValue("axis")}
+          />
+        </div>
+      ) : (
+        <p className="text-sm text-muted">
+          Your eyes have different values. Choose Right or Left to change them.
+        </p>
+      )}
+
+      <div className="border-t border-line/40 pt-3">
+        <Slider
+          label="Age"
+          id="age-range"
+          min={0}
+          max={105}
+          step={1}
+          format={(v) => String(v)}
+          unit=" years"
+          unitName="years"
+          value={prescription.age}
+          onChange={(v) => onChange({ ...prescription, age: v })}
+        />
+      </div>
+    </div>
+  );
 }
 
 export default PrescriptionControls;

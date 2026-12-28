@@ -4,17 +4,28 @@ import Header from "./layout/Header";
 import About from "./sections/About";
 import ImageEditor from "./editor/imageEditor";
 import { EmptyState } from "./sections/EmptyState";
+import { shrinkImage } from "./utils/shrinkImage";
 import SidebarMenu from "./sections/SidebarMenu";
-import type { Sample } from "./data/sampleImgs";
+import { samples, type Sample } from "./data/sampleImgs";
 
-
+export type Eye = { diopters: number; cylinder: number; axis: number };
+export type EyeChoice = "both" | "right" | "left";
+export type Prescription = { right: Eye; left: Eye; age: number };
 const imageStorageKey = "chosen-image";
 const getPage = (): "simulator" | "about" => 
   window.location.pathname === "/about" ? "about" : "simulator";
 
 function App() {
+  const [prescription, setPrescription] = useState<Prescription>({
+  right: { diopters: 0, cylinder: 0, axis: 90 },
+  left: { diopters: 0, cylinder: 0, axis: 90 },
+  age: 23,
+});
+  const [eye, setEye] = useState<EyeChoice>("both");
   const [ notSaved, setNotSaved ] = useState(false);
-  const [ prescription, setPrescription ] = useState({diopters: 0, });
+  const [ distanceM, setDistanceM] = useState(
+    () => samples.find((s) => s.src === sessionStorage.getItem(imageStorageKey))?.distance ?? Infinity
+  );
   const [ page, setPage ] = useState(getPage);
   useEffect(() => {
     // Handles clicks on in-app links without reloading the page
@@ -65,15 +76,17 @@ function App() {
       const url = reader.result;
       const test = new Image();
       test.onload = () => {
+        const small = shrinkImage(test);
         let saved = true;
         try {
-          sessionStorage.setItem(imageStorageKey, url);
+          sessionStorage.setItem(imageStorageKey, small);
         } catch { // too big for storage, still shows it but doesn't keep it
            sessionStorage.removeItem(imageStorageKey);
            saved = false;
         }
-        setImageUrl(url);
+        setImageUrl(small);
         setNotSaved(!saved);
+        setDistanceM(Infinity); // Imported image starts at "Far away"
         setError(null);
         setStatus(saved ? "Image loaded, controls are ready"
           : "Image loaded, controls are ready but the image is too large to keep after reload");
@@ -116,6 +129,7 @@ function App() {
         sessionStorage.removeItem(imageStorageKey);
       } 
       setImageUrl(sample.src);
+      setDistanceM(sample.distance); // sample image has it's own distance
       setNotSaved(false);
       setError(null);
       setStatus(`${sample.label} sample loaded, controls are ready`);
@@ -147,11 +161,18 @@ function App() {
       <main className="flex w-full flex-col md:min-h-0 md:flex-1 md:flex-row">
         <section
           className={`flex min-w-0 justify-center p-4 md:min-h-0 md:flex-1 ${
-            imageUrl ? "items-center bg-stage md:overflow-hidden" : "bg-page md:overflow-y-auto"
+            imageUrl 
+            ? "items-center bg-stage max-md:sticky max-md:top-0 max-md:z-10 max-md:p-2 md:overflow-hidden" 
+            : "bg-page md:overflow-y-auto"
           }`}
         >
           {imageUrl ? (
-            <ImageEditor imageUrl={imageUrl} />
+            <ImageEditor 
+              imageUrl={imageUrl} 
+              prescription={prescription} 
+              eye={eye}
+              distanceM={distanceM  }
+            />
           ) : (
             <EmptyState 
               onFile={loadFile} 
@@ -167,8 +188,12 @@ function App() {
                 onRemove={removeImg}
                 notSaved={notSaved}
                 error={error}
-                diopters={prescription.diopters}
-                onDioptersChange={(v) => setPrescription({...prescription, diopters: v})}
+                eye={eye}
+                prescription={prescription}
+                distanceM={distanceM}
+                onPrescriptionChange={setPrescription}
+                onDistanceChange={setDistanceM}
+                onEyeChange={setEye}
                 
         />
         <div aria-live="polite" className="sr-only">{status}</div>

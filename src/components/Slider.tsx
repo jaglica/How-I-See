@@ -8,21 +8,23 @@ type SliderProps = {
     value: number;
     unit: string;
     unitName: string; //for SR to announce
+    format?: (value: number) => string;
     onChange: (value: number ) => void;
 }
 
-function Slider({ label, id, min, max, step, value, unit, unitName, onChange }: SliderProps) {
-    const shown = value > 0 ? `+${value.toFixed(2)}` : value.toFixed(2);
+const signed = (v: number) => (v > 0 ? `+${v.toFixed(2)}` : v.toFixed(2));
+
+function Slider({ label, id, min, max, step, value, unit, unitName, format = signed, onChange }: SliderProps) {
+    const shown = format(value)
 
     return (
         <div className="flex flex-col gap-2">
             <div className="flex items-baseline justify-between">
-                <label htmlFor={id}
-                > {label} 
-                <span aria-hidden="true" className="tabular-nums ">
-                    {shown}  {unit}
+                <label htmlFor={id}> {label} </label>
+                <span aria-hidden="true" className="tabular-nums">
+                    {shown}  
+                    {unit}
                 </span> 
-                </label>
             </div>
                     <input  
                         id={id}
@@ -31,7 +33,7 @@ function Slider({ label, id, min, max, step, value, unit, unitName, onChange }: 
                         max={max}
                         step={step}
                         value={value}
-                        className="range min-w-0 flex-1"
+                        className="range "
                         aria-valuetext={`${shown} ${unitName}`}
                         onChange={(e) => onChange(Number(e.target.value))}
                     />         
