@@ -1,7 +1,7 @@
 import type { Eye, EyeChoice, Prescription } from "../App";
 
 export function canRefocus( age: number ) {
-    return Math.max(0, 18.5 - 0.3 * age);
+    return Math.max(0, 18.5 - 0.3 * age)/ 2;
 }
 
 export function defocus( diopters: number, distanceM: number, age: number) {
@@ -44,4 +44,21 @@ export function seenBlur(prescription: Prescription, eye: EyeChoice, distanceM: 
   // Both eyes open: the brain mostly uses the sharper eye
   const total = (b: SeenBlur) => b.alongAxis + b.acrossAxis;
   return total(right) <= total(left) ? right : left;
+}
+
+// Estimated visual acuity for one eye without glasses, like 20/60
+export function approxShellen(eye: Eye, distanceM: number, age: number) {
+  const {alongAxis, acrossAxis} = meridianBlur(eye.diopters, eye.cylinder, distanceM, age);
+
+  // One number for the blur in both directions
+  const blur = Math.sqrt((alongAxis ** 2 + acrossAxis ** 2) / 2 );
+  if (blur < 0.25) return "~20/20";// too little to matter (formula breaks near 0)
+
+  //Rasch's formula: from diopters of blur to logMAG
+  const log = Math.log10(blur);
+  const logMAR = 0.48 + 1.07 * log + 0.46 * log ** 2;
+
+  const denominator = Math.round((20 * 10 ** logMAR) / 5) * 5;
+  if (denominator > 400) return "20/400 or worse"; // most eye charts end at 400
+  return `~20/${Math.max(20, denominator)}`; 
 }

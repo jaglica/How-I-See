@@ -5,6 +5,7 @@ import type { Prescription, EyeChoice } from "../App";
 import ImagePicker from "./ImagePicker";
 import ViewingDistance from "./ViewDistance";
 import PrescriptionControls from "./PrescriptionControls";
+import PresetButtons from "./PresetButtons";
 
 type SidebarProps = {
   imageUrl: string | null;
@@ -52,7 +53,7 @@ function SidebarMenu({ imageUrl, prescription, distanceM, eye, onPrescriptionCha
       id={imageUrl ? "main-content" : undefined}
       tabIndex={imageUrl ? -1 : undefined}
       aria-label="Image controls"
-      className="flex w-full flex-col border-t border-line bg-sidebar md:w-85 md:shrink-0 md:border-t-0 md:border-l md:overflow-y-auto"
+      className="flex w-full flex-col relative border-t border-line bg-sidebar md:w-85 md:shrink-0 md:border-t-0 md:border-l md:overflow-y-auto"
     >
       {imageUrl && (        
         <div className="flex flex-col gap-4 p-4">
@@ -68,6 +69,12 @@ function SidebarMenu({ imageUrl, prescription, distanceM, eye, onPrescriptionCha
             Change or remove an image
             <span aria-hidden="true">{pickerOpen ? "▴" : "▾"}</span>
           </button>
+          
+          {notSaved && (
+            <p className="border-l-4 border-accent bg-panel px-3 py-2 text-sm text-ink">
+              The image is <strong>too large</strong> to keep after reload.
+            </p>
+          )}
 
           <div id="image-picker-panel" hidden={!pickerOpen} className="flex flex-col gap-4">
             <ImagePicker
@@ -89,18 +96,23 @@ function SidebarMenu({ imageUrl, prescription, distanceM, eye, onPrescriptionCha
           
           <ViewingDistance distanceM={distanceM} onChange={onDistanceChange}/>
           
+          <PresetButtons 
+            prescription={prescription}
+            eye={eye}
+            distanceM={distanceM}
+            onPrescriptionChange={onPrescriptionChange}
+            onDistanceChange={onDistanceChange}
+          />
+          
           <PrescriptionControls 
             prescription={prescription} 
             onChange={onPrescriptionChange} 
             eye={eye}
+            distanceM={distanceM}
             onEyeChange={onEyeChange}
-            />
+          />
 
-          {notSaved && (
-            <p className="border-l-4 border-accent bg-panel px-3 py-2 text-sm text-ink">
-              The image is <strong>too large</strong> to keep after reload.
-            </p>
-          )}
+          
 
           
         </div>

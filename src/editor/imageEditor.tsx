@@ -32,7 +32,7 @@ function ImageEditor({ imageUrl, prescription, distanceM, eye }: ImageEditorProp
           src={imageUrl}
           label="Chosen image"
           blur={blur}
-          className="block h-auto max-h-40dvh w-auto max-w-full md:max-h-full"
+          className="block h-auto max-h-[40dvh] w-auto max-w-full md:max-h-full"
         />
       </button>
 

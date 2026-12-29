@@ -5,6 +5,7 @@ import About from "./sections/About";
 import ImageEditor from "./editor/imageEditor";
 import { EmptyState } from "./sections/EmptyState";
 import { shrinkImage } from "./utils/shrinkImage";
+import { loadControls, saveControls } from "./utils/savedControls";
 import SidebarMenu from "./sections/SidebarMenu";
 import { samples, type Sample } from "./data/sampleImgs";
 
@@ -16,16 +17,27 @@ const getPage = (): "simulator" | "about" =>
   window.location.pathname === "/about" ? "about" : "simulator";
 
 function App() {
-  const [prescription, setPrescription] = useState<Prescription>({
-  right: { diopters: 0, cylinder: 0, axis: 90 },
-  left: { diopters: 0, cylinder: 0, axis: 90 },
-  age: 23,
-});
-  const [eye, setEye] = useState<EyeChoice>("both");
+    const [saved] = useState(loadControls); // read once, when the app starts
+    const [prescription, setPrescription] = useState<Prescription>(
+    saved?.prescription ?? {
+      right: { diopters: 0, cylinder: 0, axis: 90 },
+      left: { diopters: 0, cylinder: 0, axis: 90 },
+      age: 23,
+    }
+  );
+  const [eye, setEye] = useState<EyeChoice>(saved?.eye ?? "both");
   const [ notSaved, setNotSaved ] = useState(false);
   const [ distanceM, setDistanceM] = useState(
-    () => samples.find((s) => s.src === sessionStorage.getItem(imageStorageKey))?.distance ?? Infinity
+    () =>
+      saved?.distanceM ??
+      samples.find((s) => s.src === sessionStorage.getItem(imageStorageKey))?.distance ??
+      Infinity
   );
+
+  // Save whenever a value changes, so a reload keeps it
+  useEffect(() => {
+    saveControls({ prescription, eye, distanceM });
+  }, [prescription, eye, distanceM]);
   const [ page, setPage ] = useState(getPage);
   useEffect(() => {
     // Handles clicks on in-app links without reloading the page
