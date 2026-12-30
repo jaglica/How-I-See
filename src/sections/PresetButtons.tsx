@@ -1,5 +1,6 @@
 import { presets, type Preset } from "../data/presets";
 import type { EyeChoice, Prescription } from "../App";
+import { distances } from "../data/distances";
 
 type PresetButtonsProps = {
   prescription: Prescription;
@@ -8,6 +9,20 @@ type PresetButtonsProps = {
   onPrescriptionChange: (value: Prescription) => void;
   onDistanceChange: (m: number) => void;
 };
+
+const signed = (v: number) => (v > 0 ? `+${v.toFixed(2)}` : v.toFixed(2));
+
+// "Diopters -2.50", built from the preset itself so it always matches
+const valuesOf = ({ eye, minAge, distanceM }: Preset) =>
+  [
+    eye?.diopters !== undefined && `Diopters ${signed(eye.diopters)}`,
+    eye?.cylinder !== undefined && `Cylinder ${signed(eye.cylinder)}`,
+    eye?.axis !== undefined && `Axis ${eye.axis}°`,
+    minAge !== undefined && `Age ${minAge} or more`,
+    distanceM !== undefined && `Looking at: ${distances.find((d) => d.m === distanceM)?.label}`,
+  ]
+    .filter(Boolean)
+    .join(", ");
 
 function PresetButtons({ prescription, distanceM, eye, onPrescriptionChange, onDistanceChange }: PresetButtonsProps) {
   const { right, left, age } = prescription;
@@ -28,7 +43,9 @@ function PresetButtons({ prescription, distanceM, eye, onPrescriptionChange, onD
     if (preset.distanceM !== undefined) onDistanceChange(preset.distanceM);
   };
 
-  const hint = presets.find((preset) => preset.hint && isActive(preset))?.hint;
+  const hint = presets.find(
+    (preset) => preset.hint && age >= (preset.hintMinAge ?? 0) &&
+    isActive(preset))?.hint;
 
   return (
     <div
@@ -37,7 +54,7 @@ function PresetButtons({ prescription, distanceM, eye, onPrescriptionChange, onD
       className="flex flex-col gap-3 rounded-md border border-line bg-panel px-4 py-3 text-ink"
     >
       <div>
-        <h2 id="presets-title" className="font-medium">Examples</h2>
+        <h2 id="presets-title" className="font-medium">Presets</h2>
         <p className="text-sm text-muted">Combine them, then adjust the values below.</p>
       </div>
 
@@ -46,6 +63,7 @@ function PresetButtons({ prescription, distanceM, eye, onPrescriptionChange, onD
           <button
             key={preset.id}
             type="button"
+            title={valuesOf(preset)}
             aria-pressed={isActive(preset)}
             onClick={() => apply(preset)}
             className="group relative min-h-11 rounded-md border border-line bg-raised px-2 py-2 text-sm last:col-span-2 aria-pressed:border-accent aria-pressed:bg-accent/10 aria-pressed:inset-ring-1 aria-pressed:inset-ring-accent"

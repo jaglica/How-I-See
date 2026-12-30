@@ -2,6 +2,8 @@ import Slider from "../components/Slider";
 import EyeSwitch from "./EyeSwitch";
 import type { Eye, EyeChoice, Prescription } from "../App";
 import { approxShellen } from "../utils/optics";
+import { help } from "../data/help";
+import HelpTip from "./HelpTip";
 
 type PrescriptionControlsProps = {
   prescription: Prescription;
@@ -42,6 +44,7 @@ function PrescriptionControls({ prescription, onChange, eye, distanceM, onEyeCha
       </div>
       <div className="rounded-md bg-raised px-3 py-2 text-sm">
         <p className="text-muted">Estimated vision without glasses</p>
+        <HelpTip help={help.acuity} />
         <dl className="mt-1 grid grid-cols-2 gap-2">
           <div>
             <dt className="text-muted">Right (VOD)</dt>
@@ -71,6 +74,7 @@ function PrescriptionControls({ prescription, onChange, eye, distanceM, onEyeCha
             unit=" years"
             unitName="years"
             value={prescription.age}
+            help={help.age}
             onChange={(v) => onChange({ ...prescription, age: v })}
           />
           </div>
@@ -84,6 +88,7 @@ function PrescriptionControls({ prescription, onChange, eye, distanceM, onEyeCha
             unit=" D"
             unitName="diopters"
             value={shown.diopters}
+            help={help.diopters}
             onChange={setEyeValue("diopters")}
           />
           <Slider
@@ -95,6 +100,7 @@ function PrescriptionControls({ prescription, onChange, eye, distanceM, onEyeCha
             unit=" D"
             unitName="diopters"
             value={shown.cylinder}
+            help={help.cylinder}
             onChange={setEyeValue("cylinder")}
           />
           <Slider
@@ -107,6 +113,7 @@ function PrescriptionControls({ prescription, onChange, eye, distanceM, onEyeCha
             unit="°"
             unitName="degrees"
             value={shown.axis}
+            help={help.axis}
             onChange={setEyeValue("axis")}
           />
         </div>

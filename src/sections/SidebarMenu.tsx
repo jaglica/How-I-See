@@ -94,7 +94,7 @@ function SidebarMenu({ imageUrl, prescription, distanceM, eye, onPrescriptionCha
             </button>
           </div>
           
-          <ViewingDistance distanceM={distanceM} onChange={onDistanceChange}/>
+          
           
           <PresetButtons 
             prescription={prescription}
@@ -103,6 +103,8 @@ function SidebarMenu({ imageUrl, prescription, distanceM, eye, onPrescriptionCha
             onPrescriptionChange={onPrescriptionChange}
             onDistanceChange={onDistanceChange}
           />
+
+          <ViewingDistance distanceM={distanceM} onChange={onDistanceChange}/>
           
           <PrescriptionControls 
             prescription={prescription} 

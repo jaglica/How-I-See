@@ -22,14 +22,80 @@ function About() {
                     What the app does?
                 </p>
 
-                <h2 className="text-lg font-medium "
-                >
-                    How It Works?
-                </h2>
+                <h2 className="text-lg font-medium">
+    How it works
+</h2>
+<p>
+    How I See works out how far out of focus the eye is, then blurs your photo by that amount.
+    The results are estimates for an average eye. They can't replace an eye exam.
+</p>
 
-                <p>
-                    Explanation
-                </p>
+<h3 id="how-estimate" className="scroll-mt-4 text-lg font-medium" tabIndex={-1}>
+    How the 20/xx estimate works
+</h3>
+<p>
+    20/60 means you have to be 20 feet away to see what most people see from 60 feet. The app combines
+    the blur of both directions into one number, B = √((first² + second²) ÷ 2), and then uses Raasch's formula:
+</p>
+<p>
+    logMAR = 0.48 + 1.07 × log₁₀(B) + 0.46 × log₁₀(B)²
+    <br />
+    20/xx, where xx = 20 × 10^logMAR
+</p>
+<p>
+    The formula was made from measurements of nearsighted eyes, and people with the same prescription can
+    see quite differently. Source:{" "}
+    <a href="https://core.ac.uk/download/78896493.pdf" className="underline">
+        Study on how prescription, age and pupil size affect vision without glasses (PDF)
+    </a>
+</p>
+
+<h3 id="how-age" className="scroll-mt-4 text-lg font-medium" tabIndex={-1}>
+    How age works
+</h3>
+<p>
+    Young eyes can focus on close things, and that range shrinks with age. The app uses Hofstetter's
+    average, 18.5 − 0.3 × age, and takes half of it, because people can't comfortably use their full range
+    for long. That leaves about 5.8 diopters at 23, 1.8 at 50 and almost none after 60.
+</p>
+
+
+
+<h3 id="how-diopters" className="scroll-mt-4 text-lg font-medium" tabIndex={-1}>
+    How diopters work
+</h3>
+<p>
+    Diopters measure focusing power. A minus value means the eye is nearsighted, and a plus value means
+    it's farsighted. Looking at something closer needs more focus: 1 ÷ the distance in meters.
+</p>
+<p>
+    Focus needed = diopters + 1 ÷ distance. If that's 0, the photo is sharp. For example, an eye with −2.50
+    is sharp at 40 cm, because 1 ÷ 0.4 = 2.5. If the result is above 0, the eye can focus through some or all
+    of it, depending on age. If it's below 0, focusing doesn't help. What's left over becomes the blur.
+</p>
+<p>
+    To draw the blur, the app assumes a 4 mm pupil and a photo that covers 60° of your view.
+</p>
+
+<h3 id="how-cylinder" className="scroll-mt-4 text-lg font-medium" tabIndex={-1}>
+    How cylinder works
+</h3>
+<p>
+    With astigmatism, the eye focuses differently in two directions. The first direction uses the diopters
+    value, and the second uses diopters + cylinder. Each one gets its own blur, so the photo smears more in
+    one direction than in the other. Focusing moves both together, so it can't remove astigmatism.
+</p>
+
+<h3 id="how-axis" className="scroll-mt-4 text-lg font-medium" tabIndex={-1}>
+    How axis works
+</h3>
+<p>
+    Axis turns the two directions, from 0 to 180 degrees. It changes where the photo smears, not how much.
+    For example, with 0 diopters and a cylinder of −2, an axis of 180 smears the photo up and down, and an
+    axis of 90 smears it sideways.
+</p>
+
+
 
                 <h2 id="accepted-formats"
                     className="text-lg font-medium "

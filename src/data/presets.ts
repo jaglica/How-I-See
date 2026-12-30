@@ -7,19 +7,20 @@ export type Preset = {
   eye?: Partial<Eye>; // only the values this preset changes
   minAge?: number;
   distanceM?: number;
-  // Does this eye already have the condition, at any strength?
-  matches: (eye: Eye, age: number, distanceM: number) => boolean;
+  matches: (eye: Eye, age: number, distanceM: number) => boolean; // does this eye already have the condition, at any strength?
   hint?: string;
+  hintMinAge?: number; // show hint only from this age
 };
 
-// Example values, chosen to make each effect easy to see
 export const presets: Preset[] = [
   {
     id: "none",
     label: "No prescription",
-    summary: "Far things look sharp",
+    summary: "Far and near things look sharp",
     eye: { diopters: 0, cylinder: 0, axis: 90 },
     matches: (eye) => eye.diopters === 0 && eye.cylinder === 0,
+    hintMinAge: 40,
+    hint: "From around age 40 to 45, close things often start to blur (presbyopia), even with perfect distance vision."
   },
   {
     id: "nearsighted",

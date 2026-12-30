@@ -94,3 +94,18 @@ button {
     background: radial-gradient(circle, var(--color-accent) 0 9px, transparent 9.5px 12px, var(--color-accent) 12.5px 15px, transparent 15.5px);
   }
 }
+
+/* ? help box: centered on screen by default, under its ? button where the browser supports it */
+.help-tip {
+  width: min(18rem, calc(100vw - 2rem));
+  margin: auto;
+}
+
+@supports (position-area: bottom) {
+  .help-tip {
+    inset: auto;
+    margin: 0.5rem 1rem;
+    position-area: bottom;
+    position-try-fallbacks: flip-block;
+  }
+}

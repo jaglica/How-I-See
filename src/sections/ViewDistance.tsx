@@ -6,28 +6,32 @@ type ViewingDistanceProps = {
 }
 
 function ViewingDistance({ distanceM, onChange }: ViewingDistanceProps) {
+    const selected = distances.find((d) => d.m === distanceM) ?? distances[0];
+
+    // The dropdown works with ids, because its values are always text
+    const pick = (id: string) => {
+        const distance = distances.find((d) => d.id === id);
+        if (distance) onChange(distance.m);
+    }
         return (
-            <fieldset className="rounded-md border border-line bg-panel px-4 pt-3 pb-1 text-ink">
-                <legend className="float-left w-full pb-1 font-medium">
+            <div className="flex flex-col gap-2 rounded-md border border-line bg-panel px-4 py-3 text-ink">
+                <label htmlFor="viewing-distance" className="font-medium">
                     Looking at
-                </legend>
-                <div className="clear-left flex flex-col">
+                </label>
+                <select
+                    id="viewing-distance"
+                    value={selected.id}
+                    onChange={(e) => pick(e.target.value)}
+                    className="min-h-11 w-full cursor-pointer rounded-md border border-line bg-raised px-2 text-ink"
+                >
                     {distances.map((d) => (
-                        <label key={d.id} className="flex min-h-11 cursor-pointer items-center gap-3">
-                            <input 
-                                type="radio"
-                                name="viewing-distance"
-                                value={d.id}
-                                checked={d.m === distanceM}
-                                onChange={() => onChange(d.m)}
-                                className="size-5 accent-accent"
-                            />
-                                {d.label}
-                        </label> 
+                        <option key={d.id} value={d.id}>
+                            {d.label}
+                        </option>
                     ))}
-                </div>
-            </fieldset>
-        ); 
+                </select>
+            </div>
+    ); 
 }
 
 export default ViewingDistance;
