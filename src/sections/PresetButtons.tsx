@@ -43,9 +43,8 @@ function PresetButtons({ prescription, distanceM, eye, onPrescriptionChange, onD
     if (preset.distanceM !== undefined) onDistanceChange(preset.distanceM);
   };
 
-  const hint = presets.find(
-    (preset) => preset.hint && age >= (preset.hintMinAge ?? 0) &&
-    isActive(preset))?.hint;
+  const hint = presets.find((preset) => 
+    preset.hint && isActive(preset))?.hint;
 
   return (
     <div

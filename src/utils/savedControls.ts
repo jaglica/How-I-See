@@ -1,6 +1,7 @@
 import type { Eye, EyeChoice, Prescription } from "../App";
 
-export type Controls = { prescription: Prescription, eye: EyeChoice, distanceM: number};
+export type Controls = { prescription: Prescription, eye: EyeChoice, 
+  distanceM: number, colorVision: string};
 
 const controlsKey = "vision-controls";
 
@@ -24,6 +25,7 @@ export function loadControls(): Controls | null {
       prescription: p,
       eye: saved.eye ?? "both",
       distanceM: saved.distanceM ?? Infinity, // JSON turns Infinity into null
+      colorVision: saved.colorVision ?? "none",
     };
   } catch {
     return null;

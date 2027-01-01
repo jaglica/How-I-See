@@ -35,12 +35,21 @@ function About() {
 </h3>
 <p>
     20/60 means you have to be 20 feet away to see what most people see from 60 feet. The app combines
-    the blur of both directions into one number, B = √((first² + second²) ÷ 2), and then uses Raasch's formula:
+    the blur of both directions into one number, B, and then uses Raasch's formula:
 </p>
-<p>
-    logMAR = 0.48 + 1.07 × log₁₀(B) + 0.46 × log₁₀(B)²
-    <br />
-    20/xx, where xx = 20 × 10^logMAR
+<p className="relative">
+    <span aria-hidden="true">
+        B = √((first² + second²) ÷ 2)
+        <br />
+        logMAR = 0.48 + 1.07 × log₁₀(B) + 0.46 × log₁₀(B)²
+        <br />
+        20/xx, where xx = 20 × 10^logMAR
+    </span>
+    <span className="sr-only">
+        To get B, square the blur of each direction, add the two, divide by 2, and take the square root.
+        Then, logMAR is 0.48, plus 1.07 times the base 10 logarithm of B, plus 0.46 times the square of that
+        logarithm. The second number in 20/xx is 20 times 10 to the power of logMAR.
+    </span>
 </p>
 <p>
     The formula was made from measurements of nearsighted eyes, and people with the same prescription can

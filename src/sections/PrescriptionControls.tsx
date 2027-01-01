@@ -43,8 +43,10 @@ function PrescriptionControls({ prescription, onChange, eye, distanceM, onEyeCha
         <EyeSwitch eye={eye} onChange={onEyeChange} />
       </div>
       <div className="rounded-md bg-raised px-3 py-2 text-sm">
-        <p className="text-muted">Estimated vision without glasses</p>
-        <HelpTip help={help.acuity} />
+        <div className="flex items-center justify-between gap-2">
+          <p className="text-muted">Estimated vision without glasses</p>
+          <HelpTip help={help.acuity} />
+        </div>
         <dl className="mt-1 grid grid-cols-2 gap-2">
           <div>
             <dt className="text-muted">Right (VOD)</dt>

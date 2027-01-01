@@ -46,6 +46,7 @@ const onDrop = (e: DragEvent<HTMLElement>) => {
         id={inputId}
         type="file"
         accept="image/*"
+        aria-describedby={`${inputId}-hint`}
         onChange={(e) => {
           onFile(e.target.files?.[0]);
           e.target.value = ""; // lets the same file be picked again

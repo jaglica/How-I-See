@@ -10,7 +10,7 @@ function HelpTip ({ help }: {help: Help}) {
             type="button"
             popoverTarget={id}
             aria-label={`Help: ${help.topic}`}
-            className="relative flex size-6 shrink-0 items-center justify-center rounded-full border border-line bg-raised text-sm text-ink before:absolute before:-inset-2"
+            className="relative flex size-4 shrink-0 items-center justify-center rounded-full border border-line bg-raised text-sm text-ink before:absolute before:-inset-2"
         >
             ?
         </button>

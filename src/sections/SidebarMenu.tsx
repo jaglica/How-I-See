@@ -6,6 +6,7 @@ import ImagePicker from "./ImagePicker";
 import ViewingDistance from "./ViewDistance";
 import PrescriptionControls from "./PrescriptionControls";
 import PresetButtons from "./PresetButtons";
+import Conditions from "./Conditions";
 
 type SidebarProps = {
   imageUrl: string | null;
@@ -16,13 +17,15 @@ type SidebarProps = {
   prescription: Prescription;
   distanceM: number;
   eye: EyeChoice;
+  colorVision: string;
   onPickSample: (sample: Sample) => void;
   onPrescriptionChange: (value: Prescription) => void;
   onDistanceChange: (m: number) => void;
   onEyeChange: (eye: EyeChoice) => void;
+  onColorVisionChange: (id: string) => void;
 };
 
-function SidebarMenu({ imageUrl, prescription, distanceM, eye, onPrescriptionChange, onDistanceChange, onEyeChange, onFile, onRemove, notSaved, onPickSample, error }: SidebarProps) {
+function SidebarMenu({ imageUrl, prescription, distanceM, eye, colorVision, onPrescriptionChange, onDistanceChange, onEyeChange, onColorVisionChange, onFile, onRemove, notSaved, onPickSample, error }: SidebarProps) {
   const [pickerOpen, setPickerOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
@@ -114,7 +117,10 @@ function SidebarMenu({ imageUrl, prescription, distanceM, eye, onPrescriptionCha
             onEyeChange={onEyeChange}
           />
 
-          
+          <Conditions
+            colorVision={colorVision}
+            onColorVisionChange={onColorVisionChange} 
+          />
 
           
         </div>

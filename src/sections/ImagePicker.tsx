@@ -41,6 +41,15 @@ function ImagePicker({variant, imageUrl, onFile, onPickSample, error}: Props) {
         onFile={onFile}
       />
 
+      {!isIntro && (
+        <p 
+          id={`${variant}-file-hint`}
+          className="-mt-2 text-sm text-muted"
+        >
+          JPG, PNG, WebP, GIF, AVIF or BMP
+        </p>
+      )}
+
       {error && (
         <p  role="alert"
             ref={errorRef}

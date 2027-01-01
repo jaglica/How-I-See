@@ -14,10 +14,11 @@ type BlurredImageProps = {
   src: string;
   label: string;
   blur: SeenBlur;
+  colorMatrix?: string;
   className?: string;
 };
 
-function BlurredImage({ src, label, blur, className }: BlurredImageProps) {
+function BlurredImage({ src, label, blur, colorMatrix, className }: BlurredImageProps) {
   // useId gives a unique id per image (main view and full screen each need their own filter)
   const filterId = "blur-" + useId().replace(/[^a-zA-Z0-9-]/g, "");
   const [size, setSize] = useState<{ w: number; h: number } | null>(null);
@@ -61,14 +62,31 @@ function BlurredImage({ src, label, blur, className }: BlurredImageProps) {
             <feFuncA type="table" tableValues="1 1" />
           </feComponentTransfer>
         </filter>
+        {colorMatrix && (
+          <filter
+            id={`${filterId}-color`}
+            filterUnits="userSpaceOnUse"
+            x={0}
+            y={0}
+            width={w}
+            height={h}
+            colorInterpolationFilters="linearRGB"
+          >
+            <feColorMatrix type="matrix" values={colorMatrix} />
+          </filter>
+        )}
       </defs>
+      
+      <g filter={colorMatrix ? `url(#${filterId}-color)` : undefined}>
 
-      <g
-        transform={`rotate(${axis} ${w / 2} ${h / 2})`}
-        filter={along > 0 || across > 0 ? `url(#${filterId})` : undefined}
-      >
+        <g
+          transform={`rotate(${axis} ${w / 2} ${h / 2})`}
+          filter={along > 0 || across > 0 ? `url(#${filterId})` : undefined}
+        >
+        
         <g transform={`rotate(${-axis} ${w / 2} ${h / 2})`}>
           <image href={src} width={w} height={h} />
+        </g>
         </g>
       </g>
     </svg>

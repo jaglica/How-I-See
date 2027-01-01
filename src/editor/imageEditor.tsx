@@ -2,16 +2,19 @@ import { useRef, useState } from "react";
 import type { Prescription, EyeChoice } from "../App";
 import BlurredImage from "./BlurredImage";
 import { seenBlur } from "../utils/optics"
+import { colorVisions } from "../data/colorVision";
 
 type ImageEditorProps = {
   imageUrl: string;
   prescription: Prescription;
   distanceM: number;
+  colorVision: string;
   eye: EyeChoice
 };
 
-function ImageEditor({ imageUrl, prescription, distanceM, eye }: ImageEditorProps) {
+function ImageEditor({ imageUrl, prescription, distanceM, colorVision, eye }: ImageEditorProps) {
   const blur = seenBlur(prescription, eye, distanceM);
+  const colorMatrix = colorVisions.find((c) => c.id === colorVision)?.matrix;
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [zoomed, setZoomed] = useState(false);
   
@@ -32,6 +35,7 @@ function ImageEditor({ imageUrl, prescription, distanceM, eye }: ImageEditorProp
           src={imageUrl}
           label="Chosen image"
           blur={blur}
+          colorMatrix={colorMatrix}
           className="block h-auto max-h-[40dvh] w-auto max-w-full md:max-h-full"
         />
       </button>
@@ -65,6 +69,7 @@ function ImageEditor({ imageUrl, prescription, distanceM, eye }: ImageEditorProp
               src={imageUrl}
               label="Chosen image, full screen"
               blur={blur}
+              colorMatrix={colorMatrix}
               className={zoomed ? "block max-w-none" : "mx-auto block h-full w-full"}
             />
           </div>

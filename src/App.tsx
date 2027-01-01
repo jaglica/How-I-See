@@ -25,6 +25,7 @@ function App() {
       age: 23,
     }
   );
+  const [ colorVision, setColorVision ] = useState(saved?.colorVision ?? "none");
   const [eye, setEye] = useState<EyeChoice>(saved?.eye ?? "both");
   const [ notSaved, setNotSaved ] = useState(false);
   const [ distanceM, setDistanceM] = useState(
@@ -36,8 +37,8 @@ function App() {
 
   // Save whenever a value changes, so a reload keeps it
   useEffect(() => {
-    saveControls({ prescription, eye, distanceM });
-  }, [prescription, eye, distanceM]);
+    saveControls({ prescription, eye, distanceM, colorVision });
+  }, [prescription, eye, distanceM, colorVision]);
   const [ page, setPage ] = useState(getPage);
   useEffect(() => {
     // Handles clicks on in-app links without reloading the page
@@ -183,7 +184,8 @@ function App() {
               imageUrl={imageUrl} 
               prescription={prescription} 
               eye={eye}
-              distanceM={distanceM  }
+              distanceM={distanceM}
+              colorVision={colorVision}
             />
           ) : (
             <EmptyState 
@@ -203,10 +205,11 @@ function App() {
                 eye={eye}
                 prescription={prescription}
                 distanceM={distanceM}
+                colorVision={colorVision}
                 onPrescriptionChange={setPrescription}
                 onDistanceChange={setDistanceM}
                 onEyeChange={setEye}
-                
+                onColorVisionChange={setColorVision}               
         />
         <div aria-live="polite" className="sr-only">{status}</div>
       </main>

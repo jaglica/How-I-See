@@ -40,7 +40,7 @@ function Slider({ label, id, min, max, step, value, unit, unitName, format = sig
                 step={step}
                 value={value}
                 className="range "
-                aria-valuetext={`${shown} ${unitName}`}
+                aria-valuetext={`${shown.replace("-", "minus ")} ${unitName}`}
                 onChange={(e) => onChange(Number(e.target.value))}
             />       
         </div>
